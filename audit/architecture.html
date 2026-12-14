@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Social Hub architecture</title>
+<style>body{margin:0;font:15px system-ui,sans-serif;color:#16181d;background:#fff}h1{font-size:22px;margin:18px 28px 4px}p.s{margin:0 28px 6px;color:#555}</style></head><body>
+<h1>Social Hub: architecture</h1><p class="s">Single-user desktop app. Everything runs on the owner's own Windows PC; nothing is hosted on a server.</p>
+<svg width="1400" height="560" viewBox="0 0 1400 560" font-family="system-ui,sans-serif" font-size="14">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8z" fill="#444"/></marker></defs>
+<rect x="20" y="20" width="760" height="520" rx="14" fill="#f4f6fb" stroke="#9aa3b8" stroke-dasharray="6 4"/>
+<text x="40" y="48" font-weight="700" font-size="16">Owner's Windows PC (JoeysPC)</text>
+<rect x="50" y="80" width="300" height="120" rx="10" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="70" y="110" font-weight="700">Social Hub desktop window</text><text x="70" y="134">Electron (context isolation, sandbox)</text><text x="70" y="156">Shows the web UI from localhost</text><text x="70" y="178">Owner picks video, title, privacy</text>
+<rect x="450" y="80" width="300" height="160" rx="10" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="470" y="110" font-weight="700">Local server (Node.js)</text><text x="470" y="134">Listens on 127.0.0.1:4321 only</text><text x="470" y="156">Rejects other hosts; CSRF header check</text><text x="470" y="178">OAuth 2.0 (state, offline refresh)</text><text x="470" y="200">Upload, stats, comments, delete</text><text x="470" y="222">30-day data cleanup job</text>
+<rect x="450" y="300" width="300" height="200" rx="10" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="470" y="330" font-weight="700">Local data folder</text><text x="470" y="354">%APPDATA%\SocialHub (not synced)</text><text x="470" y="378">Tokens + API keys (never sent to UI)</text><text x="470" y="402">Video files picked by owner</text><text x="470" y="426">Stats, comments: kept max 30 days</text><text x="470" y="450">Remove channel = revoke + delete</text><text x="470" y="474">"Delete all my data" button</text>
+<rect x="50" y="300" width="300" height="110" rx="10" fill="#fff" stroke="#9aa3b8"/>
+<text x="70" y="330" font-weight="700">Owner's normal browser</text><text x="70" y="354">Opens Google sign-in and consent</text><text x="70" y="376">Returns to localhost/oauth/callback</text>
+<line x1="350" y1="140" x2="446" y2="140" stroke="#444" stroke-width="2" marker-end="url(#a)"/><text x="360" y="130" font-size="12">HTTP (localhost)</text>
+<line x1="600" y1="240" x2="600" y2="296" stroke="#444" stroke-width="2" marker-end="url(#a)"/><text x="610" y="272" font-size="12">read / write</text>
+<line x1="200" y1="200" x2="200" y2="296" stroke="#444" stroke-width="2" marker-end="url(#a)"/><text x="210" y="252" font-size="12">Connect channel</text>
+<rect x="880" y="60" width="490" height="150" rx="10" fill="#fff5f5" stroke="#cc0000" stroke-width="2"/>
+<text x="900" y="90" font-weight="700">Google OAuth 2.0</text><text x="900" y="114">accounts.google.com / oauth2.googleapis.com</text><text x="900" y="138">Scopes: youtube.force-ssl, yt-analytics.readonly</text><text x="900" y="162">Token revoke on channel removal</text>
+<rect x="880" y="250" width="490" height="250" rx="10" fill="#fff5f5" stroke="#cc0000" stroke-width="2"/>
+<text x="900" y="280" font-weight="700">YouTube API Services</text><text x="900" y="306">Data API v3:</text><text x="920" y="330">videos.insert (resumable upload)</text><text x="920" y="352">videos.list, videos.delete</text><text x="920" y="374">channels.list, playlistItems.list</text><text x="920" y="396">commentThreads.list, comments.insert</text><text x="900" y="426">Analytics API v2: reports.query</text><text x="900" y="456">Only the owner's own channels</text>
+<line x1="350" y1="355" x2="876" y2="150" stroke="#444" stroke-width="2" marker-end="url(#a)"/><text x="560" y="262" font-size="12">consent (HTTPS)</text>
+<line x1="750" y1="180" x2="876" y2="340" stroke="#444" stroke-width="2" marker-end="url(#a)"/><text x="790" y="290" font-size="12">HTTPS + OAuth token</text>
+<line x1="750" y1="110" x2="876" y2="110" stroke="#444" stroke-width="2" marker-end="url(#a)"/><text x="770" y="100" font-size="12">code → token</text>
+</svg></body></html>

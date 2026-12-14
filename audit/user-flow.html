@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Social Hub user flow</title>
+<style>body{margin:0;font:15px system-ui,sans-serif;color:#16181d}h1{font-size:22px;margin:18px 28px 4px}p.s{margin:0 28px 6px;color:#555}</style></head><body>
+<h1>Social Hub: user flows</h1><p class="s">The only user is the app's owner, acting on their own YouTube channels.</p>
+<svg width="1460" height="600" viewBox="0 0 1460 600" font-family="system-ui,sans-serif" font-size="13">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8z" fill="#444"/></marker></defs>
+<g font-weight="700" font-size="15"><text x="20" y="40">1. Connect a channel</text><text x="20" y="230">2. Upload a video</text><text x="20" y="420">3. Remove a channel / delete data</text></g>
+<g id="r1">
+<rect x="20" y="55" width="200" height="110" rx="10" fill="#eef0ff" stroke="#4f46e5"/><text x="34" y="82">Setup → Connect accounts</text><text x="34" y="104">Owner clicks</text><text x="34" y="124">"Connect YouTube"</text>
+<rect x="260" y="55" width="220" height="110" rx="10" fill="#fff5f5" stroke="#cc0000"/><text x="274" y="82">Google sign-in</text><text x="274" y="104">Pick Google account and</text><text x="274" y="124">channel / Brand Account</text>
+<rect x="520" y="55" width="220" height="110" rx="10" fill="#fff5f5" stroke="#cc0000"/><text x="534" y="82">Google consent screen</text><text x="534" y="104">Owner approves YouTube</text><text x="534" y="124">and YouTube Analytics</text>
+<rect x="780" y="55" width="220" height="110" rx="10" fill="#eef0ff" stroke="#4f46e5"/><text x="794" y="82">Callback to localhost</text><text x="794" y="104">State checked, code</text><text x="794" y="124">exchanged for tokens</text>
+<rect x="1040" y="55" width="240" height="110" rx="10" fill="#eef0ff" stroke="#4f46e5"/><text x="1054" y="82">Channel card appears</text><text x="1054" y="104">channels.list reads name;</text><text x="1054" y="124">stats + analytics shown</text>
+</g>
+<g stroke="#444" stroke-width="2" marker-end="url(#a)"><line x1="220" y1="110" x2="256" y2="110"/><line x1="480" y1="110" x2="516" y2="110"/><line x1="740" y1="110" x2="776" y2="110"/><line x1="1000" y1="110" x2="1036" y2="110"/></g>
+<rect x="20" y="245" width="200" height="120" rx="10" fill="#eef0ff" stroke="#4f46e5"/><text x="34" y="272">New post</text><text x="34" y="294">Owner picks a video file</text><text x="34" y="314">and ticks own channels</text>
+<rect x="260" y="245" width="220" height="120" rx="10" fill="#eef0ff" stroke="#4f46e5"/><text x="274" y="272">Owner sets details</text><text x="274" y="294">Title, description, tags,</text><text x="274" y="314">privacy, made for kids,</text><text x="274" y="334">altered/synthetic content</text>
+<rect x="520" y="245" width="220" height="120" rx="10" fill="#eef0ff" stroke="#4f46e5"/><text x="534" y="272">Owner clicks Post</text><text x="534" y="294">(or schedules a time)</text>
+<rect x="780" y="245" width="220" height="120" rx="10" fill="#fff5f5" stroke="#cc0000"/><text x="794" y="272">videos.insert</text><text x="794" y="294">Resumable upload with</text><text x="794" y="314">the owner's settings</text>
+<rect x="1040" y="245" width="240" height="120" rx="10" fill="#eef0ff" stroke="#4f46e5"/><text x="1054" y="272">Result shown</text><text x="1054" y="294">Link to the video on</text><text x="1054" y="314">YouTube + status</text>
+<g stroke="#444" stroke-width="2" marker-end="url(#a)"><line x1="220" y1="305" x2="256" y2="305"/><line x1="480" y1="305" x2="516" y2="305"/><line x1="740" y1="305" x2="776" y2="305"/><line x1="1000" y1="305" x2="1036" y2="305"/></g>
+<rect x="20" y="435" width="260" height="120" rx="10" fill="#eef0ff" stroke="#4f46e5"/><text x="34" y="462">Owner clicks "Remove"</text><text x="34" y="484">on a channel, or</text><text x="34" y="504">"Delete all my data"</text>
+<rect x="320" y="435" width="260" height="120" rx="10" fill="#fff5f5" stroke="#cc0000"/><text x="334" y="462">Token revoked</text><text x="334" y="484">oauth2.googleapis.com/revoke</text>
+<rect x="620" y="435" width="300" height="120" rx="10" fill="#eef0ff" stroke="#4f46e5"/><text x="634" y="462">Local data deleted at once</text><text x="634" y="484">Comments, stats, cached posts</text><text x="634" y="504">Nothing on YouTube is deleted</text>
+<rect x="960" y="435" width="320" height="120" rx="10" fill="#f4f6fb" stroke="#9aa3b8"/><text x="974" y="462">Also automatic</text><text x="974" y="484">YouTube data older than 30 days</text><text x="974" y="504">is deleted or refreshed daily</text>
+<g stroke="#444" stroke-width="2" marker-end="url(#a)"><line x1="280" y1="495" x2="316" y2="495"/><line x1="580" y1="495" x2="616" y2="495"/></g>
+</svg></body></html>
